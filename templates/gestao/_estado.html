@@ -1,0 +1,2 @@
+<span class="badge {% if ordem.estado == 'concluida' %}text-bg-success{% elif ordem.estado == 'em_curso' %}text-bg-primary{% elif ordem.estado == 'cancelada' %}text-bg-secondary{% else %}text-bg-warning{% endif %}">{{ ordem.get_estado_display }}</span>
+{% if ordem.atrasada %}<span class="badge text-bg-danger">Atrasada</span>{% endif %}

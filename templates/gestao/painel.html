@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Painel</h1>
+  <a class="btn btn-primary" href="{% url 'ordem_criar' %}">Nova ordem</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <div class="text-body-secondary">Ordens abertas</div><div class="fs-2">{{ total_abertas }}</div>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <a class="link-danger" href="{% url 'ordem_lista' %}?atrasadas=1">Atrasadas</a><div class="fs-2">{{ total_atrasadas }}</div>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <div class="text-body-secondary">Clientes</div><div class="fs-2">{{ total_clientes }}</div>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <div class="text-body-secondary">Veículos</div><div class="fs-2">{{ total_veiculos }}</div>
+  </div></div></div>
+</div>
+<h2 class="h5">Próximas entregas</h2>
+<div class="card"><div class="table-responsive">
+  <table class="table table-hover mb-0">
+    <thead><tr><th>Ordem</th><th>Veículo</th><th>Cliente</th><th>Prevista</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for ordem in proximas %}
+      <tr>
+        <td><a href="{{ ordem.get_absolute_url }}">N.º {{ ordem.pk }}</a></td>
+        <td>{{ ordem.veiculo }}</td>
+        <td>{{ ordem.veiculo.cliente }}</td>
+        <td>{{ ordem.data_prevista|date:"d/m/Y" }}</td>
+        <td>{% include "gestao/_estado.html" %}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-body-secondary">Não há ordens abertas.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% endblock %}

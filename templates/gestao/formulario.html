@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <h1 class="h3 mb-3">{{ titulo }}</h1>
+  <div class="card"><div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for erro in form.non_field_errors %}<div class="alert alert-danger" role="alert">{{ erro }}</div>{% endfor %}
+      {% for campo in form %}
+      <div class="mb-3">
+        {% if campo.name == "ativo" %}
+        <div class="form-check">{{ campo }} <label class="form-check-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label></div>
+        {% elif campo.name == "servicos" %}
+        <fieldset>
+          <legend class="form-label fs-6">{{ campo.label }}</legend>
+          {% for opcao in campo %}
+          <div class="form-check">{{ opcao.tag }} <label class="form-check-label" for="{{ opcao.id_for_label }}">{{ opcao.choice_label }}</label></div>
+          {% empty %}
+          <p class="text-body-secondary mb-0">Ainda não há serviços ativos.</p>
+          {% endfor %}
+        </fieldset>
+        {% else %}
+        <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}{% if not campo.field.required %} <span class="text-body-secondary">(opcional)</span>{% endif %}</label>
+        {{ campo }}
+        {% endif %}
+        {% if campo.help_text %}<div class="form-text">{{ campo.help_text }}</div>{% endif %}
+        {% for erro in campo.errors %}<div class="text-danger small">{{ erro }}</div>{% endfor %}
+      </div>
+      {% endfor %}
+      <button class="btn btn-primary">Guardar</button>
+      <a class="btn btn-outline-secondary" href="{{ url_voltar }}">Cancelar</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}{{ veiculo.matricula }}{% endblock %}
+{% block conteudo %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">{{ veiculo.matricula }}</h1>
+  <div>
+    <a class="btn btn-outline-primary" href="{% url 'veiculo_editar' veiculo.pk %}">Editar</a>
+    <a class="btn btn-outline-danger" href="{% url 'veiculo_apagar' veiculo.pk %}">Apagar</a>
+  </div>
+</div>
+<div class="card mb-4"><div class="card-body"><dl class="row mb-0">
+  <dt class="col-sm-3">Cliente</dt><dd class="col-sm-9"><a href="{{ veiculo.cliente.get_absolute_url }}">{{ veiculo.cliente }}</a></dd>
+  <dt class="col-sm-3">Marca e modelo</dt><dd class="col-sm-9">{{ veiculo.marca }} {{ veiculo.modelo }}</dd>
+  <dt class="col-sm-3">Ano</dt><dd class="col-sm-9">{{ veiculo.ano }}</dd>
+  <dt class="col-sm-3">Quilómetros</dt><dd class="col-sm-9">{{ veiculo.quilometros }} km</dd>
+</dl></div></div>
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="h5 mb-0">Histórico de ordens</h2>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'ordem_criar' %}?veiculo={{ veiculo.pk }}">Abrir ordem</a>
+</div>
+<div class="list-group">
+  {% for ordem in veiculo.ordens.all %}
+  <a class="list-group-item list-group-item-action d-flex justify-content-between gap-2" href="{{ ordem.get_absolute_url }}">
+    <span>{{ ordem.data_entrada|date:"d/m/Y" }}: {{ ordem.problema|truncatechars:60 }}</span>
+    <span class="text-nowrap">{% include "gestao/_estado.html" %}</span>
+  </a>
+  {% empty %}
+  <div class="list-group-item text-body-secondary">Sem ordens registadas.</div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Ordens de reparação{% endblock %}
+{% block conteudo %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Ordens de reparação</h1>
+  <a class="btn btn-primary" href="{% url 'ordem_criar' %}">Nova ordem</a>
+</div>
+<form method="get" class="row g-2 align-items-center mb-3">
+  <div class="col-12 col-md">
+    <input class="form-control" type="search" name="q" value="{{ termo }}" placeholder="Matrícula, cliente ou problema" aria-label="Pesquisar">
+  </div>
+  <div class="col-6 col-md-auto">
+    <select class="form-select" name="estado" aria-label="Estado">
+      <option value="">Todos os estados</option>
+      {% for valor, nome in estados %}<option value="{{ valor }}"{% if valor == estado %} selected{% endif %}>{{ nome }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-auto">
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" name="atrasadas" value="1" id="atrasadas"{% if atrasadas %} checked{% endif %}>
+      <label class="form-check-label" for="atrasadas">Só atrasadas</label>
+    </div>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary">Filtrar</button>
+    <a class="btn btn-outline-secondary" href="{% url 'ordem_lista' %}">Limpar</a>
+  </div>
+</form>
+<div class="card"><div class="table-responsive">
+  <table class="table table-hover mb-0">
+    <thead><tr><th>Ordem</th><th>Veículo</th><th>Cliente</th><th>Entrada</th><th>Prevista</th><th>Estado</th><th class="text-end">Total</th></tr></thead>
+    <tbody>
+      {% for ordem in object_list %}
+      <tr>
+        <td class="text-nowrap"><a href="{{ ordem.get_absolute_url }}">N.º {{ ordem.pk }}</a></td>
+        <td>{{ ordem.veiculo }}</td>
+        <td>{{ ordem.veiculo.cliente }}</td>
+        <td>{{ ordem.data_entrada|date:"d/m/Y" }}</td>
+        <td>{{ ordem.data_prevista|date:"d/m/Y" }}</td>
+        <td>{% include "gestao/_estado.html" %}</td>
+        <td class="text-end text-nowrap">{{ ordem.total }} €</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-body-secondary">Nenhuma ordem encontrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div></div>
+{% include "gestao/_paginacao.html" %}
+{% endblock %}

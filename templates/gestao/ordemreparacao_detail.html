@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Ordem n.º {{ object.pk }}{% endblock %}
+{% block conteudo %}
+{% with ordem=object %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Ordem n.º {{ ordem.pk }} <span class="fs-6">{% include "gestao/_estado.html" %}</span></h1>
+  <div>
+    <a class="btn btn-outline-primary" href="{% url 'ordem_editar' ordem.pk %}">Editar</a>
+    <a class="btn btn-outline-danger" href="{% url 'ordem_apagar' ordem.pk %}">Apagar</a>
+  </div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body"><dl class="row mb-0">
+    <dt class="col-sm-4">Veículo</dt><dd class="col-sm-8"><a href="{{ ordem.veiculo.get_absolute_url }}">{{ ordem.veiculo }}</a></dd>
+    <dt class="col-sm-4">Cliente</dt><dd class="col-sm-8"><a href="{{ ordem.veiculo.cliente.get_absolute_url }}">{{ ordem.veiculo.cliente }}</a></dd>
+    <dt class="col-sm-4">Entrada</dt><dd class="col-sm-8">{{ ordem.data_entrada|date:"d/m/Y" }}</dd>
+    <dt class="col-sm-4">Prevista</dt><dd class="col-sm-8">{{ ordem.data_prevista|date:"d/m/Y" }}</dd>
+    <dt class="col-sm-4">Conclusão</dt><dd class="col-sm-8">{{ ordem.data_conclusao|date:"d/m/Y"|default:"Por concluir" }}</dd>
+    <dt class="col-sm-4">Problema</dt><dd class="col-sm-8">{{ ordem.problema|linebreaksbr }}</dd>
+  </dl></div></div></div>
+  <div class="col-lg-6"><div class="card h-100">
+    <table class="table mb-0">
+      <thead><tr><th>Serviço</th><th class="text-end">Preço</th></tr></thead>
+      <tbody>
+        {% for linha in ordem.linhas.all %}
+        <tr><td>{{ linha.servico.nome }}</td><td class="text-end">{{ linha.preco }} €</td></tr>
+        {% endfor %}
+        <tr><td>Peças</td><td class="text-end">{{ ordem.custo_pecas }} €</td></tr>
+      </tbody>
+      <tfoot><tr class="fw-bold"><td>Total</td><td class="text-end">{{ ordem.total }} €</td></tr></tfoot>
+    </table>
+  </div></div>
+</div>
+{% endwith %}
+{% endblock %}

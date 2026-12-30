@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}{{ cliente.nome }}{% endblock %}
+{% block conteudo %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">{{ cliente.nome }}</h1>
+  <div>
+    <a class="btn btn-outline-primary" href="{% url 'cliente_editar' cliente.pk %}">Editar</a>
+    <a class="btn btn-outline-danger" href="{% url 'cliente_apagar' cliente.pk %}">Apagar</a>
+  </div>
+</div>
+<div class="card mb-4"><div class="card-body"><dl class="row mb-0">
+  <dt class="col-sm-3">NIF</dt><dd class="col-sm-9">{{ cliente.nif }}</dd>
+  <dt class="col-sm-3">Telefone</dt><dd class="col-sm-9">{{ cliente.telefone }}</dd>
+  <dt class="col-sm-3">E-mail</dt><dd class="col-sm-9">{{ cliente.email|default:"Não indicado" }}</dd>
+  <dt class="col-sm-3">Cliente desde</dt><dd class="col-sm-9">{{ cliente.criado_em|date:"d/m/Y" }}</dd>
+</dl></div></div>
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="h5 mb-0">Veículos</h2>
+  <a class="btn btn-sm btn-outline-primary" href="{% url 'veiculo_criar' %}?cliente={{ cliente.pk }}">Adicionar veículo</a>
+</div>
+<div class="list-group">
+  {% for veiculo in cliente.veiculos.all %}
+  <a class="list-group-item list-group-item-action" href="{{ veiculo.get_absolute_url }}">{{ veiculo }}</a>
+  {% empty %}
+  <div class="list-group-item text-body-secondary">Sem veículos registados.</div>
+  {% endfor %}
+</div>
+{% endblock %}
