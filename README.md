@@ -21,8 +21,8 @@ Python 3.10 ou superior, Django 5.2 LTS, SQLite e Bootstrap 5 (por CDN, requer l
 ### 1. Clonar o repositório
 
 ```
-git clone <https://github.com/5929tiso25/oficina.git>
-cd <oficina>
+git clone https://github.com/5929tiso25/oficina.git
+cd oficina
 ```
 
 ### 2. Criar e ativar o ambiente virtual
